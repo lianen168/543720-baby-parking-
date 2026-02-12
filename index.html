@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>543720.baby - 我是真心爱你 · 赤诚之约</title>
+    <style>
+        :root {
+            /* Palette: True Love Red, Pure White, Warm Grey */
+            --true-red: #D63031;
+            --deep-crimson: #B71540;
+            --soft-pink: #FAD390;
+            --bg-gradient: linear-gradient(180deg, #fff 0%, #fff0f3 100%);
+            --text-main: #2d3436;
+            --card-white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .domain-title {
+            font-size: clamp(2.8rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            cursor: default;
+        }
+
+        /* Effect 1: 543720 - Sincere Heartbeat (Pulsing with truth) */
+        .num-part {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff7675, #d63031);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: sincerePulse 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+            filter: drop-shadow(0 4px 6px rgba(214, 48, 49, 0.2));
+        }
+
+        /* Effect 2: .baby - Gentle Cradle (Soft and caring) */
+        .tld-part {
+            display: inline-block;
+            color: #fab1a0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            animation: cradleRock 3s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        @keyframes sincerePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(214, 48, 49, 0.5)); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes cradleRock {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .tagline {
+            font-size: 1.6rem;
+            color: var(--deep-crimson);
+            font-weight: 300;
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        .sub-tagline {
+            font-size: 1rem;
+            color: #636e72;
+            margin-top: 5px;
+        }
+
+        /* --- Canvas Visualization --- */
+        #visual-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #ffeaa7 100%);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border-top: 1px solid rgba(214, 48, 49, 0.1);
+            border-bottom: 1px solid rgba(214, 48, 49, 0.1);
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: rgba(214, 48, 49, 0.1);
+            font-weight: bold;
+            letter-spacing: 8px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* --- 8 Fields Grid --- */
+        .features-section {
+            padding: 2rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+        
+        .section-header h2 span {
+            color: var(--true-red);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f2f6;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(214, 48, 49, 0.15);
+            border-color: #fab1a0;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--deep-crimson);
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #636e72;
+            line-height: 1.6;
+        }
+
+        /* --- CTA Section --- */
+        .cta-container {
+            text-align: center;
+            padding: 6rem 1rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,118,117,0.1) 100%);
+        }
+
+        .price-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--true-red);
+            margin-bottom: 2rem;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .price-display span {
+            font-size: 1.5rem;
+            color: #b2bec3;
+            font-weight: 400;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #d63031, #e17055);
+            color: white;
+            padding: 1.2rem 4rem;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(214, 48, 49, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(214, 48, 49, 0.5);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: #fcfcfc;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .email-copy {
+            color: var(--true-red);
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #2d3436;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="domain-title">
+            <span class="num-part">543720</span><span class="tld-part">.baby</span>
+        </div>
+        <div class="tagline">我是真心爱你</div>
+        <div class="sub-tagline">在这个世界，真心是给家人和爱人最昂贵的礼物</div>
+    </header>
+
+    <!-- Canvas: Flowing "我是真心爱你" -->
+    <div id="visual-wrapper">
+        <canvas id="truthCanvas"></canvas>
+        <div class="visual-overlay">SINCERE LOVE</div>
+    </div>
+
+    <section class="features-section">
+        <div class="section-header">
+            <h2>💕 8大领域：真心守护 💕</h2>
+        </div>
+        
+        <div class="grid">
+            <!-- 1. The Ultimate Confession -->
+            <div class="card">
+                <span class="icon">🌹</span>
+                <h3>真心表白 (Sincere Love)</h3>
+                <p>543720 代表“我是真心爱你”。在这个域名下写下你的情书，证明你的爱不是套路，而是赤诚。</p>
+            </div>
+            <!-- 2. Proposal Website -->
+            <div class="card">
+                <span class="icon">💍</span>
+                <h3>求婚誓言 (Proposal)</h3>
+                <p>求婚最重要的是诚意。用这个域名记录你们相识的点滴，作为求婚的背景，许下真心承诺。</p>
+            </div>
+            <!-- 3. Newborn Blessing -->
+            <div class="card">
+                <span class="icon">👶</span>
+                <h3>宝贝降生 (Newborn)</h3>
+                <p>对于新生的宝宝(.baby)，父母想说的千言万语汇成一句：我是真心爱你，愿意为你付出一切。</p>
+            </div>
+            <!-- 4. Apology/Redemption -->
+            <div class="card">
+                <span class="icon">🙏</span>
+                <h3>真诚致歉 (Apology)</h3>
+                <p>如果犯了错，不要找借口。发送这个链接，用“我是真心爱你”来表达最深切的悔意与挽回的决心。</p>
+            </div>
+            <!-- 5. Anniversary -->
+            <div class="card">
+                <span class="icon">🕯️</span>
+                <h3>金婚银婚 (Anniversary)</h3>
+                <p>时间是真心的试金石。结婚多年后，再次对伴侣说出 543720，重温当年的感动。</p>
+            </div>
+            <!-- 6. Family Trust -->
+            <div class="card">
+                <span class="icon">🛡️</span>
+                <h3>家庭守护 (Family Trust)</h3>
+                <p>为家庭信托或保险箱命名。寓意：因为我是真心爱你，所以我为你的未来做好了万全准备。</p>
+            </div>
+            <!-- 7. Virtual Identity -->
+            <div class="card">
+                <span class="icon">🆔</span>
+                <h3>数字身份 (Digital ID)</h3>
+                <p>在Web3世界，拥有一个含义深刻的数字身份是身份的象征。这是你在这个时代的真心烙印。</p>
+            </div>
+            <!-- 8. Unique Gift -->
+            <div class="card">
+                <span class="icon">🎁</span>
+                <h3>传世礼物 (Unique Gift)</h3>
+                <p>不管是送给恋人还是孩子，这个唯一性的域名资产，其价值会随着时间的推移而愈发珍贵。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-container">
+        <div class="price-display">$100 <span>USD</span></div>
+        <p style="margin-bottom: 2rem; color: #636e72;">一次性付费 · 终身拥有 · Spaceship 官方交易</p>
+        
+        <!-- Spaceship Link - Opens in New Tab -->
+        <a href="https://www.spaceship.com/s/buy/543720.baby/s8oAOtzvpmo56i1q" target="_blank" class="buy-btn">
+            立即购买 · 交付真心
+        </a>
+    </section>
+
+    <footer>
+        <p>联系卖家: <span class="email-copy" onclick="copyEmail()">joshua369x@gmail.com</span></p>
+        <p>© 2026 543720.baby | 真心无价 All Rights Reserved.</p>
+    </footer>
+
+    <div id="toast">邮箱已复制 (Email Copied)</div>
+
+    <script>
+        // --- Email Copy Function ---
+        function copyEmail() {
+            const email = "joshua369x@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById("toast");
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // --- Canvas Animation: Flowing "我是真心爱你" ---
+        const canvas = document.getElementById('truthCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        // Symbols: Numbers + "I am sincerely loving you"
+        const symbols = ['5', '4', '3', '7', '2', '0', '我', '是', '真', '心', '爱', '你', '❤'];
+
+        function resize() {
+            width = canvas.width = canvas.parentElement.offsetWidth;
+            height = canvas.height = canvas.parentElement.offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                // Flowing upwards implies "Rising Sincerity / Offering Heart"
+                this.y = initial ? Math.random() * height : height + 30;
+                
+                this.speed = 0.5 + Math.random() * 2.0;
+                this.size = 14 + Math.random() * 18;
+                this.text = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Colors: Red, Pink, and faint Gold
+                const rand = Math.random();
+                if (rand < 0.6) {
+                    this.color = `rgba(214, 48, 49, ${0.3 + Math.random()*0.5})`; // True Red
+                } else if (rand < 0.8) {
+                    this.color = `rgba(250, 177, 160, ${0.4 + Math.random()*0.4})`; // Soft Pink
+                } else {
+                    this.color = `rgba(255, 234, 167, ${0.3 + Math.random()*0.4})`; // Gold
+                }
+
+                this.oscillation = (Math.random() - 0.5) * 0.5;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.x += this.oscillation;
+
+                if (this.y < -40) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.font = `${this.size}px "Microsoft YaHei", sans-serif`;
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.text, this.x, this.y);
+            }
+        }
+
+        // Initialize Particles
+        for (let i = 0; i < 100; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+    </script>
+</body>
+</html>
